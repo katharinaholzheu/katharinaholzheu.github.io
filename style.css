@@ -1,0 +1,104 @@
+/* Simple academic homepage: top bar, author sidebar, content column.
+   System fonts only, so nothing is loaded from external servers. */
+
+:root {
+  --ink: #1f2523;
+  --muted: #5f6a66;
+  --rule: #e3e8e5;
+  --link: #1c5b4b;
+  --link-hover: #123f34;
+  --soft: #f3f6f4;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --max: 68rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 0.18em; }
+:focus-visible { outline: 3px solid #e6d58a; outline-offset: 2px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; top: 0; background: #fff; padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+/* ---------- Top bar ---------- */
+.masthead { border-bottom: 1px solid var(--rule); }
+.masthead-inner {
+  max-width: var(--max); margin: 0 auto; padding: 0.9rem 1.5rem;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+}
+.site-title { font-weight: 700; font-size: 1.05rem; color: var(--ink); }
+.site-title:hover { text-decoration: none; color: var(--link); }
+.nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.nav a { color: var(--muted); font-size: 0.95rem; padding: 0.15rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--ink); text-decoration: none; }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--link); }
+
+/* ---------- Page layout ---------- */
+.page {
+  max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.5rem 4rem;
+  display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 3.5rem; align-items: start;
+}
+
+/* ---------- Author sidebar ---------- */
+.author { position: sticky; top: 1.5rem; }
+.author img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 0.2rem; margin-bottom: 1.1rem; }
+.author h1 { font-size: 1.35rem; line-height: 1.25; margin: 0 0 0.25rem; }
+.author .bio { margin: 0 0 1rem; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+.follow { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.95rem; }
+.follow a { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--ink); }
+.follow a:hover { color: var(--link); }
+.follow svg { width: 1.05rem; height: 1.05rem; flex: none; fill: currentColor; }
+
+/* ---------- Content ---------- */
+.content { max-width: 42rem; }
+.content h2 { font-size: 1.6rem; line-height: 1.25; margin: 0 0 1rem; }
+.content h3 {
+  font-size: 1.15rem; margin: 2.25rem 0 0.9rem; padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.content h2 + h3 { margin-top: 1.5rem; }
+.content p { margin: 0 0 1rem; }
+.lead { font-size: 1.1rem; }
+
+.entry { margin: 0 0 1.4rem; }
+.entry .title { font-weight: 600; margin: 0; }
+.entry .authors { margin: 0.1rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.entry .venue { margin: 0.1rem 0 0; font-size: 0.95rem; font-style: italic; }
+.entry .links { margin: 0.35rem 0 0; font-size: 0.92rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.rows { margin: 0; display: grid; gap: 0.9rem; }
+.row { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+.row dt { color: var(--muted); font-size: 0.92rem; padding-top: 0.1rem; }
+.row dd { margin: 0; }
+.sub { display: block; color: var(--muted); font-size: 0.93rem; }
+
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 50rem) {
+  .page { grid-template-columns: 1fr; gap: 2rem; padding-top: 1.75rem; }
+  .author { position: static; display: grid; grid-template-columns: 10rem 1fr; column-gap: 1.5rem; align-items: start; }
+  .author img { width: 10rem; grid-row: 1 / span 3; margin: 0; }
+  .follow { margin-top: 0.25rem; }
+}
+@media (max-width: 32rem) {
+  .row { grid-template-columns: 1fr; gap: 0.05rem; }
+  .author { grid-template-columns: 1fr; }
+  .author img { width: 100%; max-width: 20rem; grid-row: auto; margin-bottom: 1rem; }
+}
+
+/* Stacked items inside one row (e.g. several talks in one year) */
+.stack { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.entry .title a { font-weight: 600; }
